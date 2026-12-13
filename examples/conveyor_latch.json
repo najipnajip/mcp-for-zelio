@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "project_name": "conveyor_latch",
+  "controller": "unknown",
+  "symbols": {
+    "I1": "Start_PB",
+    "I2": "Stop_NC",
+    "Q1": "Conveyor_Motor"
+  },
+  "program": {
+    "type": "ladder",
+    "rungs": [
+      {
+        "id": 1,
+        "description": "Start-stop seal-in latch with stop priority",
+        "elements": [
+          {
+            "type": "parallel",
+            "branches": [
+              [{"type": "normally_open", "address": "I1"}],
+              [{"type": "normally_open", "address": "Q1"}]
+            ]
+          },
+          {"type": "normally_closed", "address": "I2"},
+          {"type": "coil", "address": "Q1"}
+        ]
+      }
+    ]
+  }
+}

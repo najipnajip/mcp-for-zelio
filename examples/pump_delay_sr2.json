@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "project_name": "pump_startup_delay",
+  "controller": "zelio_sr2_12io",
+  "symbols": {
+    "I1": "Start_PB",
+    "I2": "Stop_PB",
+    "M1": "Run_Enable",
+    "T1": "Startup_Delay",
+    "Q1": "Main_Pump"
+  },
+  "program": {
+    "type": "ladder",
+    "rungs": [
+      {
+        "id": 1,
+        "description": "Latch internal run relay M1 on I1, clear on I2",
+        "elements": [
+          {
+            "type": "parallel",
+            "branches": [
+              [{"type": "normally_open", "address": "I1"}],
+              [{"type": "normally_open", "address": "M1"}]
+            ]
+          },
+          {"type": "normally_closed", "address": "I2"},
+          {"type": "coil", "address": "M1"}
+        ]
+      },
+      {
+        "id": 2,
+        "description": "Run 2-second on-delay timer T1 while M1 is energized",
+        "elements": [
+          {"type": "normally_open", "address": "M1"},
+          {"type": "timer", "address": "T1", "mode": "on_delay", "preset_ms": 2000}
+        ]
+      },
+      {
+        "id": 3,
+        "description": "Energize pump Q1 after timer T1 elapses",
+        "elements": [
+          {"type": "normally_open", "address": "M1"},
+          {"type": "normally_open", "address": "T1"},
+          {"type": "coil", "address": "Q1"}
+        ]
+      }
+    ]
+  }
+}

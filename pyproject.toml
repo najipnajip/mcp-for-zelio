@@ -1,0 +1,61 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mcp-for-zelio"
+version = "0.1.0"
+description = "Independent open-source MCP server for AI-assisted Schneider Electric Zelio Soft 2 inspection, project management, and ladder logic workflows."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY_LICENSES.md"]
+requires-python = ">=3.11"
+authors = [
+    { name = "MCP for Zelio Contributors" },
+]
+keywords = ["mcp", "plc", "zelio", "ladder-logic", "industrial-automation"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    "mcp>=1.2.0",
+    "pydantic>=2.7.0",
+    "pydantic-settings>=2.2.0",
+    "psutil>=5.9.8",
+    "pywinauto>=0.6.8",
+    "pillow>=10.0.0",
+    "pyautogui>=0.9.54",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.24.0",
+    "ruff>=0.6.0",
+]
+
+[project.scripts]
+mcp-for-zelio = "zelio_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/zelio_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+pythonpath = ["src", "."]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
